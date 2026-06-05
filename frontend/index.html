@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieRent</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+    <div class="logo"> MovieRent</div>
+
+    <div class="search-box">
+        <input type="text" placeholder="Пошук фільмів...">
+    </div>
+
+    <button class="profile-btn" onclick="handleProfileClick()">
+        Особистий кабінет
+    </button>
+</header>
+
+<section class="filters">
+    <h2>Фільтри</h2>
+
+    <select id="genre-filter">
+        <option value="">Усі жанри</option>
+    </select>
+
+    <select id="year-filter">
+        <option value="">Усі роки</option>
+    </select>
+
+</section>
+
+<main>
+<h1>Каталог фільмів</h1>
+
+<div class="movies-grid">
+</main>
+
+<!-- Модальне вікно реєстрації -->
+<div id="registerModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal('registerModal')">&times;</span>
+        <form onsubmit="handleRegister(event)">
+            <h2>Реєстрація</h2>
+            <div class="form-group">
+                <label for="reg-username">Ім'я користувача:</label>
+                <input type="text" id="reg-username" name="username" required>
+            </div>
+            <div class="form-group">
+                <label for="reg-email">Email:</label>
+                <input type="email" id="reg-email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="reg-password">Пароль:</label>
+                <input type="password" id="reg-password" name="password" required>
+            </div>
+            <button type="submit" class="auth-submit">Зареєструватися</button>
+            <p>Вже маєте обліковий запис? <a href="#" onclick="switchModal('registerModal', 'loginModal')">Увійти</a></p>
+        </form>
+    </div>
+</div>
+
+<div id="loginModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal('loginModal')">&times;</span>
+        <form onsubmit="handleLogin(event)">
+            <h2>Авторизація</h2>
+            <div class="form-group">
+                <label for="login-email">Email або ім'я користувача:</label>
+                <input type="text" id="login-email" name="email" required>
+            </div>
+            <div class="form-group" style="margin-bottom: 10px;">
+                <label for="login-password">Пароль:</label>
+                <input type="password" id="login-password" name="password" required>
+            </div>
+            
+            <div class="forgot-password-container">
+                <a href="forgot-password.html" class="forgot-password-link">Забули пароль?</a>
+            </div>
+
+            <button type="submit" class="auth-submit">Увійти</button>
+            <p>Не маєте облікового запису? <a href="#" onclick="switchModal('loginModal', 'registerModal')">Зареєструватися</a></p>
+        </form>
+    </div>
+</div>
+
+<!-- Модальне вікно детальної інформації про фільм -->
+<div id="movieDetailsModal" class="modal">
+    <div class="modal-content">
+        
+    </div>
+</div>
+
+<script src="scripts/auth.js"></script>
+<script src="scripts/movie.js"></script>
+<script src="scripts/favourites.js"></script>
+<script src="scripts/rent.js"></script>
+<script src="scripts/video-player.js"></script>
+<script>
+    function handleProfileClick() {
+        const userRaw = localStorage.getItem('user');
+        if (userRaw) {
+            try {
+                const user = JSON.parse(userRaw);
+                const role = (user.role || '').toLowerCase();
+                window.location.href = role === 'admin' ? 'admin.html' : 'profile.html';
+            } catch (e) {
+                window.location.href = 'profile.html';
+            }
+        } else {
+            openModal('loginModal');
+        }
+    }
+</script>
+    <div id="videoPlayerModal" class="modal video-player-modal">
+    <div class="video-player-content">
+        <span onclick="closeVideoModal()" class="video-player-close">&times;</span>
+        <div id="videoContainer" class="video-container"></div>
+    </div>
+</div>
+</body>
+</html>

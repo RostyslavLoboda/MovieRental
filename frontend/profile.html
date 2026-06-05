@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мій профіль | MovieRent</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+    <div class="logo logo-clickable" onclick="location.href='index.html'"> MovieRent</div>
+
+    <div class="search-box">
+        <input type="text" placeholder="Пошук у моїй бібліотеці...">
+    </div>
+
+    <button class="profile-btn" onclick="location.href='index.html'">
+        На головну
+    </button>
+</header>
+
+<main class="profile-container">
+    <section class="user-info">
+        <div class="profile-header">
+            <div class="user-details">
+                <h1 id="profile-name">Користувач</h1>
+                <p id="profile-email">Електронна пошта: ...</p>
+                <button class="edit-btn" id="logout-btn" type="button">Вийти</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="my-movies">
+        <h2>Мої активні оренди</h2>
+        <div class="movies-grid" id="rentals-grid">
+            <div class="movie-grid" id="rentals-grid">
+                <p class="loading-text">Завантаження орендованих фільмів...</p>
+            </div>
+        </div>
+    </section>
+
+<section class="my-favourites">
+    <h2>Обрані фільми</h2>
+    <div class="movies-grid" id="favourites-grid">
+        <p class="loading-text">Завантаження обраного...</p>
+    </div>
+</section>
+
+<div id="movieDetailsModal" class="modal">
+    <div class="modal-content"></div>
+</div>
+</main>
+    <script src="scripts/profile.js"></script>
+    <script src="scripts/favourites.js"></script>
+    <script src="scripts/rent.js"></script>
+    <script src="scripts/video-player.js"></script>
+    <script src="scripts/profile-favourites.js"></script>
+
+   <div id="videoPlayerModal" class="modal video-player-modal">
+    <div class="video-player-content">
+        <span onclick="closeVideoModal()" class="video-player-close">&times;</span>
+        <div id="videoContainer" class="video-container"></div>
+    </div>
+</div>  
+</body>
+</html>

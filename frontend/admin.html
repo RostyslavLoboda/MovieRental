@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Адмін-панель | MovieRent</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="logo"> MovieRent Admin</div>
+        <button class="profile-btn" id="admin-logout-btn" type="button">Вийти з акаунту</button>
+    </header>
+
+    <main>
+        <h1>Адмін-панель</h1>
+        <p>Ви увійшли як адміністратор.</p>
+        <section class="admin-movies-section">
+            <div class="admin-section-header">
+                <h2>Таблиця фільмів (Movies)</h2>
+                <button type="button" class="profile-btn" id="upload-movie-btn">Завантажити фільм</button>
+            </div>
+            <div class="admin-table-wrap">
+                <table class="admin-movies-table">
+                    <thead>
+                        <tr>
+                            <th>Назва</th>
+                            <th>Жанр</th>
+                            <th>Рік</th>
+                            <th>Режисер</th>
+                            <th>Тривалість (хв)</th>
+                            <th>Ціна оренди (грн)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-movies-body">
+                        <tr>
+                            <td colspan="6" class="status-muted status-center">Завантаження...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="admin-movies-section">
+            <h2>Таблиця оренд (Rentals)</h2>
+            <div class="admin-table-wrap">
+                <table class="admin-movies-table">
+                    <thead>
+                        <tr>
+                            <th>Rental ID</th>
+                            <th>User Name</th>
+                            <th>Movie ID</th>
+                            <th>Rental At</th>
+                            <th>Expires At</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-rentals-body">
+                        <tr>
+                            <td colspan="5" class="status-muted status-center">Завантаження...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="admin-movies-section">
+            <h2>Таблиця транзакцій (Transactions)</h2>
+            <div class="admin-table-wrap">
+                <table class="admin-movies-table">
+                    <thead>
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>Rental ID</th>
+                            <th>Amount</th>
+                            <th>Paid At</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-transactions-body">
+                        <tr>
+                            <td colspan="4" class="status-muted status-center">Завантаження...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <div id="uploadMovieModal" class="modal">
+        <div class="modal-content admin-upload-modal">
+            <span class="close-btn" id="upload-movie-close">&times;</span>
+            <h2>Завантажити фільм</h2>
+            <form id="upload-movie-form" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="upload-title">Назва *</label>
+                    <input type="text" id="upload-title" required>
+                </div>
+                <div class="form-group">
+                    <label for="upload-genre">Жанр</label>
+                    <input type="text" id="upload-genre">
+                </div>
+                <div class="form-group">
+                    <label for="upload-director">Режисер</label>
+                    <input type="text" id="upload-director">
+                </div>
+                <div class="form-group">
+                    <label for="upload-year">Рік</label>
+                    <input type="number" id="upload-year" min="1900" max="2100">
+                </div>
+                <div class="form-group">
+                    <label for="upload-duration">Тривалість (хв)</label>
+                    <input type="number" id="upload-duration" min="1">
+                </div>
+                <div class="form-group">
+                    <label for="upload-price">Ціна оренди (грн)</label>
+                    <input type="number" id="upload-price" min="0">
+                </div>
+                <div class="form-group">
+                    <label for="upload-poster">Постер (файл) *</label>
+                    <input type="file" id="upload-poster" accept="image/jpeg,image/png,image/webp,image/gif" required>
+                </div>
+                <div class="form-group">
+                    <label for="upload-video">Відео / трейлер (файл) *</label>
+                    <input type="file" id="upload-video" accept="video/mp4,video/webm,video/ogg,video/quicktime" required>
+                </div>
+                <div class="form-group">
+                    <label for="upload-description">Опис</label>
+                    <textarea id="upload-description" rows="4"></textarea>
+                </div>
+                <button type="submit" class="auth-submit" id="upload-movie-submit">Зберегти фільм</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="scripts/admin.js"></script>
+    <script src="scripts/upload-movie.js"></script>
+</body>
+</html>
